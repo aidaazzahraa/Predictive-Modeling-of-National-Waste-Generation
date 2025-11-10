@@ -68,8 +68,8 @@ h1, h2, h3, h4, h5, h6, p, span, div, label {
 # Load model dan data
 @st.cache_resource
 def load_model_and_data():
-    model = joblib.load('/content/outputs2/best_model_linreg_log.pkl')
-    data = joblib.load('/content/outputs2/app_data.pkl')
+    model = joblib.load('/best_model_linreg_log.pkl')
+    data = joblib.load('/app_data.pkl')
     return model, data
 
 try:
