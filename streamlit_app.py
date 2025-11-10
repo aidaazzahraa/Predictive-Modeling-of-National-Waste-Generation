@@ -65,11 +65,17 @@ h1, h2, h3, h4, h5, h6, p, span, div, label {
 </style>
 """, unsafe_allow_html=True)
 
-# Load model dan data
+import os
+
+# Load model dan data dengan path relatif
 @st.cache_resource
 def load_model_and_data():
-    model = joblib.load('/best_model_linreg_log.pkl')
-    data = joblib.load('/app_data.pkl')
+    base_path = os.path.dirname(__file__)
+    model_path = os.path.join(base_path, "best_model_linreg_log.pkl")
+    data_path = os.path.join(base_path, "app_data.pkl")
+
+    model = joblib.load(model_path)
+    data = joblib.load(data_path)
     return model, data
 
 try:
